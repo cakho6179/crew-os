@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrewOS — Investor Pitch Deck (Swiss Executive Control Plane)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --bg-deep: #ECE8DF;
+      --surface: #FFFFFF;
+      --ink: #141517;
+      --ink-2: #4B4842;
+      --ink-3: #736F66;
+      --border: #D4CFC3;
+      --border-strong: #B4AD9E;
+      --accent: #D94126;
+      --accent-soft: #FCECE8;
+      --verified: #1A7F5A;
+      --verified-soft: #E6F4EE;
+      --amber: #B86B00;
+      --amber-soft: #FDF3E1;
+      --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-deep);
+      color: var(--ink);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck-shell {
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+    }
+
+    .stage {
+      display: grid;
+      place-items: center;
+      padding: 20px 28px 12px;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: min(1200px, 100%);
+      height: min(675px, 100%);
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--ink);
+      padding: 40px 48px 34px;
+      position: relative;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 48px rgba(20, 21, 23, 0.08);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide.cover {
+      border-top: 6px solid var(--accent);
+      background:
+        linear-gradient(to right, rgba(20, 21, 23, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 21, 23, 0.03) 1px, transparent 1px),
+        var(--bg);
+      background-size: 48px 48px;
+    }
+
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 4.4vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.03;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    p { margin: 0; color: var(--ink-2); line-height: 1.45; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--bg-deep);
+      padding: 1px 4px;
+      border-radius: 2px;
+      color: var(--ink);
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    .slide-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 4px 9px;
+      border-radius: 3px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 18px 0 12px;
+      min-height: 0;
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card.accent { border-left: 4px solid var(--accent); }
+    .card.verified { border-left: 4px solid var(--verified); }
+    .card.ink { border-left: 4px solid var(--ink); }
+    .card.amber { border-left: 4px solid var(--amber); }
+
+    .card p { font-size: 13px; }
+
+    .kpi-num {
+      font-size: clamp(26px, 2.8vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .kpi-num.accent { color: var(--accent); }
+    .kpi-num.verified { color: var(--verified); }
+
+    .kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+    }
+    .pill.accent { background: var(--accent-soft); border-color: rgba(217, 65, 38, 0.35); color: var(--accent); }
+    .pill.verified { background: var(--verified-soft); border-color: rgba(26, 127, 90, 0.35); color: var(--verified); }
+    .pill.amber { background: var(--amber-soft); border-color: rgba(184, 107, 0, 0.35); color: var(--amber); }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .data-table th, .data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .data-table th {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      background: var(--bg-deep);
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .yes { color: var(--verified); font-weight: 700; }
+    .no { color: var(--ink-3); }
+
+    .svg-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px;
+      width: 100%;
+    }
+
+    .controls {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+      border-top: 2px solid var(--accent);
+    }
+
+    .ctrl-group { display: flex; align-items: center; gap: 8px; }
+
+    .ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: transparent;
+      color: var(--bg);
+      border: 1px solid rgba(246, 244, 238, 0.3);
+      border-radius: 3px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+    .ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 4px;
+      background: rgba(246, 244, 238, 0.18);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #D9D4C8;
+      min-width: 72px;
+      text-align: right;
+    }
+
+    @media print {
+      @page { size: landscape; margin: 0.25in; }
+      html, body, .deck-shell, .stage {
+        height: auto;
+        overflow: visible;
+        background: #FFFFFF;
+        display: block;
+        padding: 0;
+      }
+      .controls { display: none !important; }
+      .slide {
+        display: flex !important;
+        width: 100%;
+        height: 6.9in;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <main class="stage" aria-live="polite">
+      <!-- Slide 1: Cover -->
+      <section class="slide cover active" data-title="Cover">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; background:#141517; color:#F6F4EE; display:grid; place-items:center; font-weight:700; font-size:15px; border-left:4px solid #D94126; border-radius:3px;">CO</div>
+            <div>
+              <div style="font-weight:700; font-size:16px; letter-spacing:-0.02em;">CrewOS</div>
+              <div class="mono" style="font-size:10px; color:#736F66; text-transform:uppercase; letter-spacing:0.08em;">Swiss Executive Control Plane</div>
+            </div>
+          </div>
+          <span class="pill accent">Seed Deck · 2026</span>
+        </div>
+
+        <div class="slide-body" style="gap:22px;">
+          <div class="eyebrow">Hybrid Human + AI Workforce Operating System</div>
+          <h1>Every company is hiring digital teammates.<br />None have an OS to <span style="color:#D94126;">govern, undo, or audit</span> them.</h1>
+          <p style="font-size:18px; max-width:780px; color:#4B4842;">
+            CrewOS enforces deterministic &lt;5ms CaMeL taint-flow security, short-lived NHI credentials, 1-click LIFO write rollback, and apples-to-apples FinOps ROI inside a SHA-256 hash-chained compliance vault.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="pill verified">Live Meridian Commerce Build</span>
+            <span class="pill">24 HTTP Endpoints</span>
+            <span class="pill">CaMeL Taint Engine</span>
+            <span class="pill">EU AI Act / ISO 42001 Ready</span>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Confidential Investor Presentation</span>
+          <span>Use ← / → / Space to Navigate</span>
+        </div>
+      </section>
+
+      <!-- Slide 2: Problem -->
+      <section class="slide" data-title="Problem">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">01 · The Problem</div>
+            <h2>Four operational failures stall AI agents after pilot stage</h2>
+          </div>
+          <span class="slide-num">02 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card accent">
+              <span class="pill accent">Security Risk</span>
+              <h3>Prompt-Injection Data Exfiltration</h3>
+              <p>Untrusted vendor emails or docs hijack tool-calling agents and push <code>.env</code> secrets or customer PII straight out through <code>http.post</code>, <code>email.send</code>, or <code>webhook.call</code>.</p>
+            </div>
+            <div class="card amber">
+              <span class="pill amber">Operational Risk</span>
+              <h3>Irreversible Write-Path Mistakes</h3>
+              <p>A single hallucinated parameter issues the wrong Stripe refund, posts a bad GL journal entry, or promotes a broken canary release — with no transactional undo button.</p>
+            </div>
+            <div class="card accent">
+              <span class="pill accent">Cost Risk</span>
+              <h3>Runaway Retry &amp; Token Loops</h3>
+              <p>Agents stuck in recursive tool-call retries burn daily API budgets in minutes because platforms lack deterministic step limits and real-time USD circuit breakers.</p>
+            </div>
+            <div class="card ink">
+              <span class="pill">Compliance Gap</span>
+              <h3>Zero Evidence for EU AI Act / ISO 42001</h3>
+              <p>Scattered LLM chat logs cannot prove who approved a mutation, which SOP version applied, or whether audit history was altered after an incident.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Problem Statement</span>
+          <span>Enterprise AI Control-Plane Gap</span>
+        </div>
+      </section>
+
+      <!-- Slide 3: Why Now -->
+      <section class="slide" data-title="Why Now">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">02 · Why Now</div>
+            <h2>MCP turned chatbots into write-capable production operators</h2>
+          </div>
+          <span class="slide-num">03 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card ink">
+              <div class="kpi-lbl">Shift 01 · Protocol</div>
+              <div class="kpi-num">MCP</div>
+              <h3>Standardized Tool Access</h3>
+              <p>Agents now invoke CRM, Stripe, ERP, and Git APIs directly across mixed Claude, OpenAI, and Gemini stacks — multiplying blast radius across vendors.</p>
+            </div>
+            <div class="card accent">
+              <div class="kpi-lbl">Shift 02 · Regulation</div>
+              <div class="kpi-num accent">2026–28</div>
+              <h3>Enforcement Window Opens</h3>
+              <p>EU AI Act high-risk governance and ISO/IEC 42001 adoption force enterprises to prove least-privilege access, human oversight, and immutable audit trails.</p>
+            </div>
+            <div class="card verified">
+              <div class="kpi-lbl">Shift 03 · Budget Reality</div>
+              <div class="kpi-num verified">ROI</div>
+              <h3>CFOs Demand Proof</h3>
+              <p>Pilot budgets are ending. Finance leaders require unit-level cost attribution per completed mission before approving fleet expansion from 5 to 500 agents.</p>
+            </div>
+          </div>
+          <div class="card" style="background:#141517; color:#F6F4EE; border-color:#141517; flex-direction:row; justify-content:space-between; align-items:center; gap:16px;">
+            <div>
+              <div class="mono" style="font-size:10px; color:#D94126; text-transform:uppercase; letter-spacing:0.08em;">Category Timing</div>
+              <div style="font-size:16px; font-weight:600; margin-top:4px;">Identity moved from HR to Okta. Cloud spend moved to FinOps. AI teammates need their unified control plane now.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Market Timing</span>
+          <span>2026–2028 Inflection Point</span>
+        </div>
+      </section>
+
+      <!-- Slide 4: Solution / CrewOS -->
+      <section class="slide" data-title="Solution">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">03 · The Solution</div>
+            <h2>Six integrated modules treat every agent like a regulated employee</h2>
+          </div>
+          <span class="slide-num">04 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card ink">
+              <div class="mono" style="font-size:10px; color:#736F66;">MODULE 01</div>
+              <h3>Agent HR &amp; NHI IAM</h3>
+              <p>Short-lived ephemeral credentials (5–480m TTL), trust tiers (<code>T1–T3</code>), human managers, least-privilege <code>mcpTools</code>, and instant offboarding.</p>
+            </div>
+            <div class="card ink">
+              <div class="mono" style="font-size:10px; color:#736F66;">MODULE 02</div>
+              <h3>Living SOP Studio</h3>
+              <p>Versioned operating procedures (<code>v1 → v2 → vN</code>) bound directly to digital teammates with FK validation and immutable revision audit history.</p>
+            </div>
+            <div class="card ink">
+              <div class="mono" style="font-size:10px; color:#736F66;">MODULE 03</div>
+              <h3>Mission Workspace</h3>
+              <p>Kanban execution across 6 statuses with idempotent re-run protection and 1-click Prompt-Injection &amp; Runaway Loop red-team simulations.</p>
+            </div>
+            <div class="card accent">
+              <div class="mono" style="font-size:10px; color:#D94126;">MODULE 04</div>
+              <h3>Trust Gate &amp; Undo</h3>
+              <p>Pre-state diff Approval Inbox paired with the persistent Time-Machine Bar for deterministic LIFO rollback and <code>409</code> drift conflict protection.</p>
+            </div>
+            <div class="card verified">
+              <div class="mono" style="font-size:10px; color:#1A7F5A;">MODULE 05</div>
+              <h3>FinOps &amp; ROI Ledger</h3>
+              <p>Daily USD spend caps, <code>maxStepsPerMission</code> breakers, and apples-to-apples ROI computed strictly against <code>completedSpendUsd</code> (<code>$95/hr</code> benchmark).</p>
+            </div>
+            <div class="card verified">
+              <div class="mono" style="font-size:10px; color:#1A7F5A;">MODULE 06</div>
+              <h3>SHA-256 Audit Vault</h3>
+              <p>Searchable tamper-evident <code>AuditChain</code> with live integrity verification, auto-clearing stale banners, and downloadable JSON compliance bundles.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Product Overview</span>
+          <span>Unified Operational Control Plane</span>
+        </div>
+      </section>
+
+      <!-- Slide 5: Architecture (Inline Vector SVG) -->
+      <section class="slide" data-title="Architecture">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">04 · System Architecture</div>
+            <h2>Deterministic policy &amp; rollback plane decoupled from LLM reasoning</h2>
+          </div>
+          <span class="slide-num">05 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="svg-frame">
+            <svg viewBox="0 0 1060 330" width="100%" height="auto" role="img" aria-label="CrewOS Architecture Diagram" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#141517" />
+                </marker>
+                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#D94126" />
+                </marker>
+              </defs>
+
+              <!-- Background Zone 1 -->
+              <rect x="16" y="16" width="210" height="296" rx="6" fill="#F6F4EE" stroke="#D4CFC3" stroke-width="1" />
+              <text x="32" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#736F66">CLIENT LAYER</text>
+
+              <!-- Background Zone 2 -->
+              <rect x="266" y="16" width="528" height="296" rx="6" fill="#F6F4EE" stroke="#D4CFC3" stroke-width="1" />
+              <text x="282" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#736F66">DETERMINISTIC CONTROL PLANE (ZERO LLM TAX)</text>
+
+              <!-- Background Zone 3 -->
+              <rect x="834" y="16" width="210" height="296" rx="6" fill="#F6F4EE" stroke="#D4CFC3" stroke-width="1" />
+              <text x="850" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#736F66">STATE &amp; EVIDENCE</text>
+
+              <!-- Arrows drawn BEFORE boxes -->
+              <path d="M 206 115 L 288 115" stroke="#141517" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+              <path d="M 206 225 L 288 225" stroke="#D94126" stroke-width="1.8" fill="none" marker-end="url(#arrowRed)" />
+
+              <path d="M 480 115 L 552 115" stroke="#141517" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+              <path d="M 480 115 L 516 115 L 516 225 L 552 225" stroke="#141517" stroke-width="1.5" fill="none" marker-end="url(#arrow)" />
+              <path d="M 480 225 L 552 225" stroke="#D94126" stroke-width="1.8" fill="none" marker-end="url(#arrowRed)" />
+
+              <path d="M 768 115 L 854 115" stroke="#141517" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+              <path d="M 768 225 L 854 225" stroke="#141517" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+              <path d="M 768 115 L 810 115 L 810 225 L 854 225" stroke="#141517" stroke-width="1.3" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)" />
+
+              <!-- Client Nodes -->
+              <rect x="36" y="74" width="170" height="82" rx="4" fill="#FFFFFF" stroke="#141517" stroke-width="1.5" />
+              <text x="52" y="102" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">React 19 Console</text>
+              <text x="52" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#4B4842">6 Control Modules</text>
+              <text x="52" y="138" font-family="JetBrains Mono, monospace" font-size="10" fill="#736F66">SPA / Vite :5101</text>
+
+              <rect x="36" y="184" width="170" height="82" rx="4" fill="#FFFFFF" stroke="#D94126" stroke-width="1.5" />
+              <text x="52" y="212" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">Operator Actions</text>
+              <text x="52" y="232" font-family="JetBrains Mono, monospace" font-size="10" fill="#D94126">Undo · Approve · Sim</text>
+              <text x="52" y="248" font-family="JetBrains Mono, monospace" font-size="10" fill="#736F66">Trace Rail Live Feed</text>
+
+              <!-- Control Plane Nodes -->
+              <rect x="290" y="74" width="190" height="82" rx="4" fill="#FFFFFF" stroke="#141517" stroke-width="1.5" />
+              <text x="306" y="102" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">Hono API Gate</text>
+              <text x="306" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#4B4842">Zod · FK · CORS Allow</text>
+              <text x="306" y="138" font-family="JetBrains Mono, monospace" font-size="10" fill="#736F66">NHI TTL &amp; Scope Gate</text>
+
+              <rect x="290" y="184" width="190" height="82" rx="4" fill="#FCECE8" stroke="#D94126" stroke-width="1.5" />
+              <text x="306" y="212" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">CaMeL Taint Gate</text>
+              <text x="306" y="232" font-family="JetBrains Mono, monospace" font-size="10" fill="#D94126">EXFIL / INJ / WRITE</text>
+              <text x="306" y="248" font-family="JetBrains Mono, monospace" font-size="10" fill="#4B4842">&lt;5ms CPU Policy Eval</text>
+
+              <rect x="554" y="74" width="214" height="82" rx="4" fill="#FFFFFF" stroke="#1A7F5A" stroke-width="1.5" />
+              <text x="570" y="102" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">FinOps Breaker</text>
+              <text x="570" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#1A7F5A">USD Cap &amp; Step Limit</text>
+              <text x="570" y="138" font-family="JetBrains Mono, monospace" font-size="10" fill="#736F66">completedSpendUsd ROI</text>
+
+              <rect x="554" y="184" width="214" height="82" rx="4" fill="#FFFFFF" stroke="#141517" stroke-width="1.5" />
+              <text x="570" y="212" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">Snapshot &amp; Rollback</text>
+              <text x="570" y="232" font-family="JetBrains Mono, monospace" font-size="10" fill="#4B4842">LIFO Tie-Breaker Undo</text>
+              <text x="570" y="248" font-family="JetBrains Mono, monospace" font-size="10" fill="#D94126">409 Drift Guard</text>
+
+              <!-- Storage Nodes -->
+              <rect x="856" y="74" width="168" height="82" rx="4" fill="#FFFFFF" stroke="#141517" stroke-width="1.5" />
+              <text x="872" y="102" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">JsonStore DB</text>
+              <text x="872" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#4B4842">Customers · Orders</text>
+              <text x="872" y="138" font-family="JetBrains Mono, monospace" font-size="10" fill="#736F66">Invoices · RepoState</text>
+
+              <rect x="856" y="184" width="168" height="82" rx="4" fill="#E6F4EE" stroke="#1A7F5A" stroke-width="1.5" />
+              <text x="872" y="212" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#141517">SHA-256 Vault</text>
+              <text x="872" y="232" font-family="JetBrains Mono, monospace" font-size="10" fill="#1A7F5A">Immutable AuditChain</text>
+              <text x="872" y="248" font-family="JetBrains Mono, monospace" font-size="10" fill="#4B4842">JSON Bundle Export</text>
+
+              <!-- Masked Edge Labels -->
+              <rect x="223" y="104" width="46" height="18" rx="2" fill="#FFFFFF" />
+              <text x="246" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#141517">REST</text>
+
+              <rect x="223" y="214" width="46" height="18" rx="2" fill="#FFFFFF" />
+              <text x="246" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#D94126">GATE</text>
+
+              <rect x="494" y="104" width="46" height="18" rx="2" fill="#F6F4EE" />
+              <text x="517" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#141517">CHECK</text>
+
+              <rect x="786" y="104" width="48" height="18" rx="2" fill="#FFFFFF" />
+              <text x="810" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#141517">WRITE</text>
+            </svg>
+          </div>
+          <p style="font-size:13px;">
+            Single-process production packaging: Hono serves both <code>/api/*</code> and the compiled Vite SPA from <code>dist/</code> with strict <code>resolve</code> + prefix traversal checks, RBAC auth, rate limiting, and <code>parseCorsOrigins()</code> allowlisting.
+          </p>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Technical Architecture</span>
+          <span>Zero-LLM Deterministic Enforcement</span>
+        </div>
+      </section>
+
+      <!-- Slide 6: Live Product Proof & Metrics -->
+      <section class="slide" data-title="Product Proof">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">05 · Live Product Proof</div>
+            <h2>Seeded Meridian Commerce control plane running end-to-end</h2>
+          </div>
+          <span class="slide-num">06 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="card ink">
+              <div class="kpi-lbl">Daily Fleet Spend</div>
+              <div class="kpi-num">$90.80</div>
+              <p class="mono" style="font-size:11px;">43.2% of $210.00 cap</p>
+            </div>
+            <div class="card verified">
+              <div class="kpi-lbl">Completed ROI (MSN-102)</div>
+              <div class="kpi-num verified">89.06×</div>
+              <p class="mono" style="font-size:11px;">$427.50 / $4.80 spend</p>
+            </div>
+            <div class="card accent">
+              <div class="kpi-lbl">Policy Gate Latency</div>
+              <div class="kpi-num accent">&lt;5ms</div>
+              <p class="mono" style="font-size:11px;">deterministic CPU rules</p>
+            </div>
+            <div class="card ink">
+              <div class="kpi-lbl">API Surface</div>
+              <div class="kpi-num">24</div>
+              <p class="mono" style="font-size:11px;">Zod + FK validated routes</p>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Digital Teammate</th>
+                <th>Dept</th>
+                <th>Trust Tier</th>
+                <th>TTL</th>
+                <th>Daily Spend / Cap</th>
+                <th>Seeded Live Scenario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Support Triage Agent</strong></td>
+                <td>Support</td>
+                <td class="mono">T2_guarded</td>
+                <td class="mono">45m</td>
+                <td class="mono">$14.20 / $35</td>
+                <td><code>MSN-101</code> paused <code>$1,450</code> refund · <code>MSN-106</code> rolled back</td>
+              </tr>
+              <tr>
+                <td><strong>Revenue Ops Analyst</strong></td>
+                <td>Revenue Ops</td>
+                <td class="mono">T1_supervised</td>
+                <td class="mono">30m</td>
+                <td class="mono">$19.65 / $40</td>
+                <td><code>MSN-104</code> running · prior <code>max_steps_exceeded</code> halt</td>
+              </tr>
+              <tr>
+                <td><strong>Finance Reconciliation Agent</strong></td>
+                <td>Finance</td>
+                <td class="mono">T2_guarded</td>
+                <td class="mono">20m</td>
+                <td class="mono">$26.40 / $50</td>
+                <td><code>MSN-102</code> completed (<code>4.5h</code> saved) · undoable <code>INV-4401</code></td>
+              </tr>
+              <tr>
+                <td><strong>Code Release Guardian</strong></td>
+                <td>Engineering</td>
+                <td class="mono">T2_guarded</td>
+                <td class="mono">15m</td>
+                <td class="mono">$21.80 / $60</td>
+                <td><code>MSN-103</code> queued · red-team prompt-injection target</td>
+              </tr>
+              <tr>
+                <td><strong>Procurement Assistant</strong></td>
+                <td>Procurement</td>
+                <td class="mono">T1_supervised</td>
+                <td class="mono">30m</td>
+                <td class="mono">$8.75 / $25</td>
+                <td><code>MSN-105</code> blocked (<code>CAMEL-INJ-003</code>) · runaway target</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Live Product Metrics</span>
+          <span>Reconciled Against seed.ts &amp; finops.ts ($95/hr Benchmark)</span>
+        </div>
+      </section>
+
+      <!-- Slide 7: Security & Governance -->
+      <section class="slide" data-title="Security">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">06 · Security &amp; Governance</div>
+            <h2>Defense-in-depth from ephemeral identity to atomic rollback</h2>
+          </div>
+          <span class="slide-num">07 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card accent">
+              <span class="pill accent">CaMeL Taint-Flow Rules</span>
+              <h3>Deterministic Information-Flow Control</h3>
+              <table class="data-table" style="margin-top:6px;">
+                <thead>
+                  <tr><th>Rule</th><th>Condition</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">CAMEL-EXFIL-001</td><td><code>secret:env</code> → external sink</td><td><span class="pill accent">block</span></td></tr>
+                  <tr><td class="mono">CAMEL-EXFIL-002</td><td><code>pii:customer</code> → external sink</td><td><span class="pill accent">block</span></td></tr>
+                  <tr><td class="mono">CAMEL-INJ-003</td><td><code>tainted:external_email</code> → egress</td><td><span class="pill accent">block</span></td></tr>
+                  <tr><td class="mono">CAMEL-WRITE-004</td><td>untrusted taint → internal write</td><td><span class="pill accent">block</span></td></tr>
+                  <tr><td class="mono">CAMEL-APPROVE-005</td><td>write / unknown tool</td><td><span class="pill amber">pause</span></td></tr>
+                  <tr><td class="mono">CAMEL-SAFE-000</td><td><code>internal_read</code> (incl. <code>email.read</code>)</td><td><span class="pill verified">allow</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:grid; gap:14px;">
+              <div class="card ink">
+                <h3>Non-Human Identity &amp; Scope Enforcement</h3>
+                <p>Expired <code>credentialExpiresAt</code> timestamps halt execution immediately. Steps invoking tools outside <code>agent.mcpTools</code> are blocked with <code>[NHI-SCOPE-DENY]</code> prior to spend debit.</p>
+              </div>
+              <div class="card verified">
+                <h3>Idempotency &amp; Atomic 409 Drift Guards</h3>
+                <p>Re-running <code>awaiting_approval</code> steps never duplicates approvals or double-bills spend. Both approval commits and LIFO rollbacks return <code>409 CONFLICT</code> if live state drifted from snapshot expectations.</p>
+              </div>
+              <div class="card ink">
+                <h3>Hardened API Boundary</h3>
+                <p>Strict per-table patch schemas forbid <code>id</code>/<code>__proto__</code>/<code>constructor</code>/<code>prototype</code>. FK checks reject unknown <code>sopIds</code> / <code>boundAgentIds</code> (<code>400</code>). CORS uses explicit origin allowlists.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Security &amp; Governance</span>
+          <span>Fail-Closed Write &amp; Egress Defaults</span>
+        </div>
+      </section>
+
+      <!-- Slide 8: Business Model & Unit Economics -->
+      <section class="slide" data-title="Business Model">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">07 · Business Model &amp; Market Size</div>
+            <h2>High-margin control-plane SaaS inside an $18.4B market</h2>
+          </div>
+          <span class="slide-num">08 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card ink">
+              <div class="kpi-lbl">Growth Tier</div>
+              <div class="kpi-num">$2.5k<span style="font-size:15px; font-weight:500;">/mo</span></div>
+              <p>Up to 15 digital teammates, 30-day SHA-256 audit vault, standard CaMeL policies.</p>
+            </div>
+            <div class="card accent">
+              <div class="kpi-lbl">Enterprise Tier</div>
+              <div class="kpi-num accent">$9.5k<span style="font-size:15px; font-weight:500;">/mo</span></div>
+              <p>Up to 100 agents, SSO/SCIM, 7-year compliance retention, custom taint &amp; SOP policies.</p>
+            </div>
+            <div class="card verified">
+              <div class="kpi-lbl">Regulated / VPC</div>
+              <div class="kpi-num verified">$250k+<span style="font-size:15px; font-weight:500;">/yr</span></div>
+              <p>On-prem/VPC deployment, custom ERP &amp; Stripe rollback adapters, ISO 42001 audit support.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card" style="background:#141517; color:#F6F4EE; border-color:#141517;">
+              <div class="mono" style="font-size:10px; color:#A7A297;">TAM (GLOBAL)</div>
+              <div style="font-size:30px; font-weight:700;">$18.4B</div>
+              <p style="color:#D9D4C8; font-size:12px;">~160k enterprises (500+ staff) × $115k/yr blended agent IAM, security, FinOps &amp; governance spend.</p>
+            </div>
+            <div class="card" style="background:#141517; color:#F6F4EE; border-color:#141517;">
+              <div class="mono" style="font-size:10px; color:#A7A297;">SAM (NA + EU)</div>
+              <div style="font-size:30px; font-weight:700; color:#FF9B87;">$3.6B</div>
+              <p style="color:#D9D4C8; font-size:12px;">~45k mid-market &amp; enterprise firms deploying MCP tool-calling agents × $80k/yr initial ACV.</p>
+            </div>
+            <div class="card" style="background:#141517; color:#F6F4EE; border-color:#141517;">
+              <div class="mono" style="font-size:10px; color:#A7A297;">SOM (YEAR 3)</div>
+              <div style="font-size:30px; font-weight:700; color:#77E0B5;">$36M ARR</div>
+              <p style="color:#D9D4C8; font-size:12px;">1.0% SAM penetration = 450 enterprise customers × $80k blended ACV (zero LLM tax COGS).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Economics &amp; Market Sizing</span>
+          <span>Target NDR &gt;130% via Agent Expansion</span>
+        </div>
+      </section>
+
+      <!-- Slide 9: Competition & Moat -->
+      <section class="slide" data-title="Competition">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">08 · Competition &amp; Moat</div>
+            <h2>Cross-vendor operational runtime beats point filters &amp; locked suites</h2>
+          </div>
+          <span class="slide-num">09 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>CrewOS</th>
+                <th>Zenity</th>
+                <th>Lasso Security</th>
+                <th>Snyk / Invariant</th>
+                <th>Agentforce</th>
+                <th>Copilot Studio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vendor-neutral MCP / multi-agent control</td>
+                <td class="yes">Yes</td><td>Partial</td><td>Partial</td><td>Yes</td><td class="no">Locked</td><td class="no">Locked</td>
+              </tr>
+              <tr>
+                <td>Deterministic &lt;5ms CaMeL taint-flow gate</td>
+                <td class="yes">Yes</td><td class="no">Heuristic</td><td class="no">Prompt filter</td><td>Trace rules</td><td class="no">No</td><td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Pre-state snapshot + 1-click LIFO rollback</td>
+                <td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Agent HR / NHI IAM + ephemeral TTL</td>
+                <td class="yes">Yes</td><td>Partial</td><td class="no">No</td><td class="no">No</td><td>Partial</td><td>Partial</td>
+              </tr>
+              <tr>
+                <td>Versioned SOP Studio bound to agents</td>
+                <td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>Partial</td><td>Partial</td>
+              </tr>
+              <tr>
+                <td>Completed-mission FinOps ROI + breaker</td>
+                <td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">Billing only</td><td class="no">Billing only</td>
+              </tr>
+              <tr>
+                <td>SHA-256 hash-chained EU AI Act vault</td>
+                <td class="yes">Yes</td><td>Partial</td><td>Partial</td><td>Trace export</td><td>Platform logs</td><td>Platform logs</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="card verified">
+            <h3>Defensible Wedge: Shared Source of Truth</h3>
+            <p>Land with CISO / AI Platform via a 5-minute <strong>“Break Your Own Agent”</strong> red-team audit. Expand across Ops (1-click rollback &amp; SOPs) and CFO (live completed-mission ROI ledger). Once transactional adapters sit in the write path, switching costs compound.</p>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Competitive Positioning</span>
+          <span>Security + Operations + Finance Convergence</span>
+        </div>
+      </section>
+
+      <!-- Slide 10: Roadmap & Ask -->
+      <section class="slide" data-title="Roadmap & Ask">
+        <div class="slide-head">
+          <div>
+            <div class="eyebrow">09 · Roadmap &amp; Ask</div>
+            <h2>Scaling from verified control plane to regulated enterprise standard</h2>
+          </div>
+          <span class="slide-num">10 / 10</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card verified">
+              <span class="pill verified">Now · Complete</span>
+              <h3>v1 Control Plane</h3>
+              <p>All 6 modules live on Meridian Commerce seed, 24 hardened REST routes (incl. OpenAPI 3.1, metrics, backup/reset, RBAC), CaMeL taint gate, LIFO rollback with <code>409</code> drift guards, <code>completedSpendUsd</code> ROI, SHA-256 audit vault, and SPA serving.</p>
+            </div>
+            <div class="card amber">
+              <span class="pill amber">Months 1–6</span>
+              <h3>MCP Proxy &amp; Design Partners</h3>
+              <p>Ship drop-in MCP proxy wrappers for automatic taint tagging, add reversible adapters for Stripe/HubSpot/GitHub/NetSuite, and onboard 10 regulated fintech &amp; commerce design partners.</p>
+            </div>
+            <div class="card accent">
+              <span class="pill accent">Months 7–18</span>
+              <h3>Enterprise Compliance Scale</h3>
+              <p>Complete SOC 2 Type II and ISO/IEC 42001 reference certifications, SSO/SCIM provisioning, multi-tenant VPC appliance, and automated EU AI Act auditor evidence packs.</p>
+            </div>
+          </div>
+
+          <div class="card" style="background:#141517; color:#F6F4EE; border-color:#141517; padding:22px 26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+              <div>
+                <div class="mono" style="font-size:10.5px; color:#D94126; text-transform:uppercase; letter-spacing:0.08em;">The Ask · Seed Round</div>
+                <div style="font-size:24px; font-weight:700; margin-top:4px;">Raising Seed capital for 18 months of runway to reach 30+ enterprise deployments</div>
+                <div class="mono" style="font-size:11px; color:#C8C3B8; margin-top:8px;">55% Runtime &amp; Rollback Adapter Eng · 25% Security Research &amp; Red-Team · 20% Design-Partner GTM</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="pill accent" style="font-size:11px; padding:6px 12px;">CrewOS · Live Demo Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>CrewOS · Roadmap &amp; Seed Ask</span>
+          <span>Thank You · crew-os v1.0</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls" aria-label="Slide Navigation">
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous slide">← Prev</button>
+        <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next slide">Next →</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill" style="width:10%;"></div>
+        </div>
+        <span class="mono" id="slideTitle" style="font-size:11px; color:#C8C3B8; white-space:nowrap;">Cover</span>
+      </div>
+      <div class="counter" id="slideCounter">01 / 10</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var progressFill = document.getElementById("progressFill");
+      var slideCounter = document.getElementById("slideCounter");
+      var slideTitle = document.getElementById("slideTitle");
+      var current = 0;
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function render(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        for (var i = 0; i < slides.length; i++) {
+          if (i === current) {
+            slides[i].classList.add("active");
+          } else {
+            slides[i].classList.remove("active");
+          }
+        }
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        var pct = ((current + 1) / slides.length) * 100;
+        progressFill.style.width = pct.toFixed(1) + "%";
+        slideCounter.textContent = pad(current + 1) + " / " + pad(slides.length);
+        slideTitle.textContent = slides[current].getAttribute("data-title") || "";
+      }
+
+      prevBtn.addEventListener("click", function () { render(current - 1); });
+      nextBtn.addEventListener("click", function () { render(current + 1); });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " ") {
+          ev.preventDefault();
+          render(current + 1);
+        } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") {
+          ev.preventDefault();
+          render(current - 1);
+        } else if (ev.key === "Home") {
+          ev.preventDefault();
+          render(0);
+        } else if (ev.key === "End") {
+          ev.preventDefault();
+          render(slides.length - 1);
+        }
+      });
+
+      render(0);
+    })();
+  </script>
+</body>
+</html>
